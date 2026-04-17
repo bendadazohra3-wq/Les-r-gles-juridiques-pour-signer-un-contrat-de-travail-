@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Les règles juridiques du contrat de travail au Maroc | Présentation Interactive</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+
+        /* Presentation Container */
+        .presentation {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Slide Styles */
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 80px;
+            position: relative;
+            overflow: hidden;
+            background: white;
+            margin: 20px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .slide:hover {
+            transform: scale(1.01);
+        }
+
+        /* Background gradients for different slides */
+        .slide-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .slide-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .slide-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .slide-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .slide-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .slide-6 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        
+        .slide-1, .slide-2, .slide-3, .slide-4, .slide-5, .slide-6 {
+            color: white;
+        }
+
+        .content {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Title Styles */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            animation: fadeInRight 0.8s ease;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 2px;
+        }
+
+        /* Card Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            color: #333;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        /* Image Styles */
+        .slide-image {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .slide-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* List Styles */
+        .custom-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .custom-list li {
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .custom-list li:hover {
+            transform: translateX(5px);
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .custom-list li i {
+            font-size: 1.3rem;
+            color: #667eea;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(0,0,0,0.7);
+            padding: 12px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255,255,255,0.2);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Floating Animation */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-btn {
+                padding: 8px 20px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Decorative Elements */
+        .decoration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Thank You Slide */
+        .thankyou {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .thankyou i {
+            font-size: 5rem;
+            margin: 30px 0;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Additional Styles */
+        .highlight-text {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide slide-1" id="slide1">
+            <div class="content" style="text-align: center;">
+                <i class="fas fa-gavel floating" style="font-size: 5rem; margin-bottom: 20px; display: inline-block;"></i>
+                <h1 data-aos="fade-down">Les règles juridiques<br>pour signer un contrat de travail</h1>
+                <h3 style="margin-top: 20px; opacity: 0.9;" data-aos="fade-up">Au Royaume du Maroc</h3>
+                <p style="margin-top: 40px; font-size: 1.1rem;" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-arrow-down"></i> Utilisez les boutons pour naviguer
+                </p>
+                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&auto=format" alt="Justice" class="slide-image" style="max-width: 400px; margin-top: 30px;" data-aos="zoom-in">
+            </div>
+            <div class="decoration">
+                <div class="circle" style="width: 100px; height: 100px; top: 10%; right: 5%;"></div>
+                <div class="circle" style="width: 150px; height: 150px; bottom: 10%; left: 5%;"></div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide slide-2" id="slide2">
+            <div class="content">
+                <h2 data-aos="fade-right">Introduction</h2>
+                <div class="grid">
+                    <div class="card" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-file-signature card-icon"></i>
+                        <h3>Définition</h3>
+                        <p>Le contrat de travail est une convention par laquelle le salarié s'engage à effectuer un travail sous la subordination de l'employeur, contre rémunération.</p>
+                    </div>
+                    <div class="card" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-balance-scale card-icon"></i>
+                        <h3>Importance juridique</h3>
+                        <p>Il définit les droits et obligations des parties et sert de référence en cas de litige.</p>
+                    </div>
+                    <div class="card" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-book card-icon"></i>
+                        <h3>Cadre légal</h3>
+                        <p>Code du travail marocain (Dahir n°1-03-194 du 14 ramadan 1424, 11 septembre 2003)</p>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&auto=format" alt="Contract" class="slide-image" data-aos="fade-up">
+            </div>
+        </div>
+
+        <!-- Slide 3: Essential Elements -->
+        <div class="slide slide-3" id="slide3">
+            <div class="content">
+                <h2 data-aos="fade-right">Éléments essentiels</h2>
+                <div class="grid">
+                    <div class="card" data-aos="flip-left" data-aos-delay="100">
+                        <i class="fas fa-hand-peace card-icon"></i>
+                        <h3>Consentement</h3>
+                        <p>Accord libre des deux parties, sans vice (erreur, dol, violence)</p>
+                    </div>
+                    <div class="card" data-aos="flip-left" data-aos-delay="200">
+                        <i class="fas fa-user-check card-icon"></i>
+                        <h3>Capacité juridique</h3>
+                        <p>Âge minimum de 18 ans, aptitude physique et mentale</p>
+                    </div>
+                    <div class="card" data-aos="flip-left" data-aos-delay="300">
+                        <i class="fas fa-tasks card-icon"></i>
+                        <h3>Objet licite</h3>
+                        <p>Travail déterminé, licite et conforme à l'ordre public</p>
+                    </div>
+                    <div class="card" data-aos="flip-left" data-aos-delay="400">
+                        <i class="fas fa-chart-line card-icon"></i>
+                        <h3>Lien de subordination</h3>
+                        <p>L'employeur dirige, contrôle et sanctionne l'exécution du travail</p>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=800&auto=format" alt="Legal Elements" class="slide-image" data-aos="zoom-in">
+            </div>
+        </div>
+
+        <!-- Slide 4: Types of Contracts -->
+        <div class="slide slide-4" id="slide4">
+            <div class="content">
+                <h2 data-aos="fade-right">Types de contrats au Maroc</h2>
+                <div class="grid">
+                    <div class="card" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-infinity card-icon"></i>
+                        <h3>CDI</h3>
+                        <p>Contrat à durée indéterminée, forme normale et stable de la relation de travail</p>
+                    </div>
+                    <div class="card" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-clock card-icon"></i>
+                        <h3>CDD</h3>
+                        <p>Durée maximale de 12 mois, renouvelable une fois, pour motifs objectifs</p>
+                    </div>
+                    <div class="card" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-users card-icon"></i>
+                        <h3>Intérim</h3>
+                        <p>Contrat via une agence d'intérim, pour une mission temporaire et précise</p>
+                    </div>
+                    <div class="card" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-chalkboard-user card-icon"></i>
+                        <h3>Contrat d'apprentissage</h3>
+                        <p>Combine formation théorique et pratique professionnelle</p>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&auto=format" alt="Contracts" class="slide-image" data-aos="fade-up">
+            </div>
+        </div>
+
+        <!-- Slide 5: Rights and Duties -->
+        <div class="slide slide-5" id="slide5">
+            <div class="content">
+                <h2 data-aos="fade-right">Droits et obligations</h2>
+                <div class="grid">
+                    <div class="card" data-aos="fade-right" data-aos-delay="100">
+                        <i class="fas fa-building card-icon"></i>
+                        <h3>Droits de l'employeur</h3>
+                        <ul class="custom-list">
+                            <li><i class="fas fa-check-circle"></i> Diriger et organiser le travail</li>
+                            <li><i class="fas fa-check-circle"></i> Contrôler l'exécution</li>
+                            <li><i class="fas fa-check-circle"></i> Appliquer des sanctions disciplinaires</li>
+                        </ul>
+                    </div>
+                    <div class="card" data-aos="fade-left" data-aos-delay="200">
+                        <i class="fas fa-hand-holding-heart card-icon"></i>
+                        <h3>Obligations de l'employeur</h3>
+                        <ul class="custom-list">
+                            <li><i class="fas fa-check-circle"></i> Payer le salaire à temps</li>
+                            <li><i class="fas fa-check-circle"></i> Fournir des conditions de travail décentes</li>
+                            <li><i class="fas fa-check-circle"></i> Déclarer à la CNSS</li>
+                        </ul>
+                    </div>
+                    <div class="card" data-aos="fade-right" data-aos-delay="300">
+                        <i class="fas fa-user-tie card-icon"></i>
+                        <h3>Droits du salarié</h3>
+                        <ul class="custom-list">
+                            <li><i class="fas fa-check-circle"></i> Recevoir le salaire convenu</li>
+                            <li><i class="fas fa-check-circle"></i> Repos hebdomadaire (1 jour)</li>
+                            <li><i class="fas fa-check-circle"></i> Congés payés (18 jours/an)</li>
+                        </ul>
+                    </div>
+                    <div class="card" data-aos="fade-left" data-aos-delay="400">
+                        <i class="fas fa-user-shield card-icon"></i>
+                        <h3>Obligations du salarié</h3>
+                        <ul class="custom-list">
+                            <li><i class="fas fa-check-circle"></i> Exécuter le travail avec loyauté</li>
+                            <li><i class="fas fa-check-circle"></i> Respecter le règlement intérieur</li>
+                            <li><i class="fas fa-check-circle"></i> Confidentialité professionnelle</li>
+                        </ul>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&auto=format" alt="Office Work" class="slide-image" data-aos="zoom-in">
+            </div>
+        </div>
+
+        <!-- Slide 6: Conclusion -->
+        <div class="slide slide-6" id="slide6">
+            <div class="content">
+                <h2 data-aos="fade-right">Conclusion</h2>
+                <div class="grid">
+                    <div class="card" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-lightbulb card-icon"></i>
+                        <h3>Résumé</h3>
+                        <p>Le contrat de travail est le fondement de la relation professionnelle. Il doit respecter tous les éléments légaux pour garantir la protection des droits de chacun.</p>
+                    </div>
+                    <div class="card" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-exclamation-triangle card-icon"></i>
+                        <h3>Recommandations</h3>
+                        <ul class="custom-list">
+                            <li><i class="fas fa-check-circle"></i> Rédiger le contrat par écrit</li>
+                            <li><i class="fas fa-check-circle"></i> Définir précisément les tâches</li>
+                            <li><i class="fas fa-check-circle"></i> Respecter le Code du travail</li>
+                            <li><i class="fas fa-check-circle"></i> Consulter un expert juridique</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white;" data-aos="zoom-in">
+                    <i class="fas fa-gavel" style="font-size: 2rem;"></i>
+                    <p style="margin-top: 15px; color: white;">Le respect de la loi garantit une relation de travail équilibrée et protège les droits de tous</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&auto=format" alt="Law Books" class="slide-image" data-aos="fade-up">
+            </div>
+        </div>
+
+        <!-- Slide 7: Thank You -->
+        <div class="slide thankyou" id="slide7">
+            <div class="content" style="text-align: center;">
+                <i class="fas fa-heart floating" style="font-size: 5rem;"></i>
+                <h1 data-aos="zoom-in">Merci pour votre attention</h1>
+                <p style="font-size: 1.3rem; margin: 30px 0;" data-aos="fade-up">Des questions ?</p>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-envelope" style="font-size: 2rem; margin: 0 15px;"></i>
+                    <i class="fas fa-phone" style="font-size: 2rem; margin: 0 15px;"></i>
+                    <i class="fab fa-linkedin" style="font-size: 2rem; margin: 0 15px;"></i>
+                </div>
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&auto=format" alt="Handshake" class="slide-image" style="max-width: 400px; margin-top: 30px;" data-aos="zoom-in">
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="changeSlide(-1)">
+            <i class="fas fa-arrow-left"></i> Précédent
+        </button>
+        <span style="color: white; margin: 0 10px; font-weight: bold;" id="slideCounter">1 / 7</span>
+        <button class="nav-btn" onclick="changeSlide(1)">
+            Suivant <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const slideCounter = document.getElementById('slideCounter');
+        const progressBar = document.getElementById('progressBar');
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.style.display = 'flex';
+                    slide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    slide.style.display = 'none';
+                }
+            });
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function changeSlide(direction) {
+            let newSlide = currentSlide + direction;
+            if (newSlide >= 0 && newSlide < totalSlides) {
+                currentSlide = newSlide;
+                updateSlides();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Initial display
+        updateSlides();
+
+        // Add hover effects for cards
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) rotate(2deg)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) rotate(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
